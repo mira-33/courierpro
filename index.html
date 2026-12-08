@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CourierPro - Courier Management System</title>
+  <meta name="description" content="CourierPro: courier booking, shipment tracking, delivery personnel, routes, billing and reports.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== LOGIN / REGISTER ===================== -->
+  <section id="auth" class="auth">
+    <div class="auth-card">
+      <div class="brand brand-lg">
+        <span class="brand-icon"><i class="fa-solid fa-truck-fast"></i></span>
+        <span>Courier<b>Pro</b></span>
+      </div>
+      <p class="muted center">Professional. Reliable. Fast.</p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-act="authTab" data-tab="login" type="button">Login</button>
+        <button class="tab" data-act="authTab" data-tab="register" type="button">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <label>Email
+          <input type="email" id="loginEmail" placeholder="admin@courierpro.com" autocomplete="username" required>
+        </label>
+        <label>Password
+          <input type="password" id="loginPass" placeholder="••••••" autocomplete="current-password" required>
+        </label>
+        <p class="form-error" id="loginError"></p>
+        <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+        <p class="hint">Demo account: <b>admin@courierpro.com</b> / <b>admin123</b></p>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden" novalidate>
+        <label>Full name
+          <input type="text" id="regName" placeholder="Your name" required>
+        </label>
+        <label>Email
+          <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="username" required>
+        </label>
+        <label>Password (min 6 characters)
+          <input type="password" id="regPass" placeholder="••••••" autocomplete="new-password" required>
+        </label>
+        <p class="form-error" id="regError"></p>
+        <button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-user-plus"></i> Create account</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== APP SHELL ===================== -->
+  <div id="app" class="app hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-truck-fast"></i></span>
+        <span>Courier<b>Pro</b></span>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#dashboard"  data-view="dashboard" class="active"><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a>
+        <a href="#bookings"   data-view="bookings"><i class="fa-solid fa-box"></i><span>Bookings</span></a>
+        <a href="#tracking"   data-view="tracking"><i class="fa-solid fa-location-crosshairs"></i><span>Shipment Tracking</span></a>
+        <a href="#personnel"  data-view="personnel"><i class="fa-solid fa-user-tie"></i><span>Delivery Personnel</span></a>
+        <a href="#routes"     data-view="routes"><i class="fa-solid fa-route"></i><span>Route Management</span></a>
+        <a href="#billing"    data-view="billing"><i class="fa-solid fa-file-invoice-dollar"></i><span>Billing &amp; Invoicing</span></a>
+        <a href="#customers"  data-view="customers"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+        <a href="#reports"    data-view="reports"><i class="fa-solid fa-chart-column"></i><span>Reports</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="nav-btn" data-act="logout" type="button"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" data-act="closeSidebar"></div>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn hamburger" data-act="toggleSidebar" aria-label="Open menu" type="button"><i class="fa-solid fa-bars"></i></button>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="topbar-right">
+          <form class="quick-track" id="quickTrack">
+            <input type="text" id="quickTrackInput" placeholder="Track: CP10001001" aria-label="Tracking number">
+            <button type="submit" aria-label="Track"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </form>
+          <button class="icon-btn" data-act="toggleDark" id="darkBtn" aria-label="Toggle dark mode" type="button"><i class="fa-solid fa-moon"></i></button>
+          <div class="user-chip"><i class="fa-solid fa-circle-user"></i><span id="userName">User</span></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view active" id="view-dashboard"></section>
+        <section class="view" id="view-bookings"></section>
+        <section class="view" id="view-tracking"></section>
+        <section class="view" id="view-personnel"></section>
+        <section class="view" id="view-routes"></section>
+        <section class="view" id="view-billing"></section>
+        <section class="view" id="view-customers"></section>
+        <section class="view" id="view-reports"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL ===================== -->
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-head">
+        <h3 id="modalTitle">Title</h3>
+        <button class="icon-btn" data-act="closeModal" aria-label="Close" type="button"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="modalForm" novalidate>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-foot" id="modalFoot"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
